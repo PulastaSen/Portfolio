@@ -269,6 +269,216 @@ if (projectDialog) {
   });
 }
 
+// Ride Journal detail & embedded video modal
+const RIDE_DETAILS = {
+  'north-sikkim': {
+    eyebrow: '01 / MOTORCYCLE EXPEDITION',
+    title: 'North Sikkim Expedition',
+    subtitle: 'Actual high-altitude motorcycle expedition across North Sikkim and back to Siliguri.',
+    stats: [
+      { label: 'DISTANCE', value: '600+ KM' },
+      { label: 'DURATION', value: '5 DAYS' },
+    ],
+    route: [
+      'Gangtok',
+      'Mangan',
+      'Lachung',
+      'Yumthang Valley',
+      'Zero Point',
+      'Lachung',
+      'Mangan',
+      'Gangtok',
+      'Siliguri',
+    ],
+    videos: [
+      { id: 'RifwRUAv1N0', title: 'Part 01 — Siliguri to Zero Point', url: 'https://youtu.be/RifwRUAv1N0' },
+      { id: '68SWqBNbem4', title: 'Part 02 — Gangtok to Siliguri', url: 'https://youtu.be/68SWqBNbem4' },
+    ],
+    gallerySlots: [
+      { code: 'NS / 01', title: 'North Sikkim Expedition', note: 'Original photograph placeholder' },
+      { code: 'NS / 02', title: 'Mountain Corridor', note: 'Original photograph placeholder' },
+      { code: 'NS / 03', title: 'Yumthang & Zero Point', note: 'Original photograph placeholder' },
+      { code: 'NS / 04', title: 'Return Ride', note: 'Original photograph placeholder' },
+    ],
+  },
+  'kurseong-sittong': {
+    eyebrow: '02 / RIDE LOG',
+    title: 'Kurseong – Sittong Ride',
+    subtitle: 'Ride film and dedicated photography gallery reserved for original ride photographs.',
+    stats: [],
+    route: [],
+    videos: [
+      { id: 'yF3hda7bo1E', title: 'Kurseong – Sittong Ride Film', url: 'https://youtu.be/yF3hda7bo1E' },
+    ],
+    gallerySlots: [
+      { code: 'KS / 01', title: 'Kurseong – Sittong Ride', note: 'Original photograph placeholder' },
+      { code: 'KS / 02', title: 'Hill Route Frame', note: 'Original photograph placeholder' },
+      { code: 'KS / 03', title: 'Ride Gallery Slot', note: 'Original photograph placeholder' },
+    ],
+  },
+  dabling: {
+    eyebrow: '03 / RIDE LOG',
+    title: 'Dabling Ride',
+    subtitle: 'Ride film and dedicated photography gallery reserved for original ride photographs.',
+    stats: [],
+    route: [],
+    videos: [
+      { id: 'rFcxc6HbjdY', title: 'Dabling Ride Film', url: 'https://youtu.be/rFcxc6HbjdY' },
+    ],
+    gallerySlots: [
+      { code: 'DB / 01', title: 'Dabling Ride', note: 'Original photograph placeholder' },
+      { code: 'DB / 02', title: 'Trail Frame', note: 'Original photograph placeholder' },
+      { code: 'DB / 03', title: 'Ride Gallery Slot', note: 'Original photograph placeholder' },
+    ],
+  },
+  'dgr-triumph': {
+    eyebrow: '04 / SPECIAL EVENT FEATURE',
+    title: "Distinguished Gentleman's Ride",
+    subtitle: 'DGR Ride by Triumph — dedicated event feature reserved for original photographs and event details.',
+    stats: [
+      { label: 'EVENT', value: 'DGR RIDE BY TRIUMPH' },
+    ],
+    route: [],
+    videos: [],
+    gallerySlots: [
+      { code: 'DGR / 01', title: 'Event Feature', note: 'Original photograph placeholder' },
+      { code: 'DGR / 02', title: 'Triumph Lineup', note: 'Original photograph placeholder' },
+      { code: 'DGR / 03', title: 'Ride Portrait', note: 'Original photograph placeholder' },
+      { code: 'DGR / 04', title: 'Details Coming Soon', note: 'Original photograph placeholder' },
+    ],
+  },
+};
+
+const rideDialog = document.getElementById('ride-dialog');
+if (rideDialog) {
+  const eyebrowEl = document.getElementById('ride-dialog-eyebrow');
+  const titleEl = document.getElementById('ride-dialog-title');
+  const subtitleEl = document.getElementById('ride-dialog-subtitle');
+  const statsEl = document.getElementById('ride-dialog-stats');
+  const routeWrap = document.getElementById('ride-dialog-route-wrap');
+  const routeEl = document.getElementById('ride-dialog-route');
+  const videosWrap = document.getElementById('ride-dialog-videos-wrap');
+  const videosEl = document.getElementById('ride-dialog-videos');
+  const galleryEl = document.getElementById('ride-dialog-gallery');
+  const linksEl = document.getElementById('ride-dialog-links');
+
+  rideDialog.addEventListener('close', () => {
+    videosEl.replaceChildren();
+  });
+
+  document.querySelectorAll('[data-ride-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const ride = RIDE_DETAILS[trigger.dataset.rideModal];
+      if (!ride) return;
+
+      eyebrowEl.textContent = ride.eyebrow;
+      titleEl.textContent = ride.title;
+      subtitleEl.textContent = ride.subtitle;
+
+      if (ride.stats.length > 0) {
+        statsEl.hidden = false;
+        statsEl.replaceChildren(
+          ...ride.stats.map((stat) => {
+            const wrap = document.createElement('div');
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = stat.label;
+            dd.textContent = stat.value;
+            wrap.append(dt, dd);
+            return wrap;
+          })
+        );
+      } else {
+        statsEl.hidden = true;
+        statsEl.replaceChildren();
+      }
+
+      if (ride.route.length > 0) {
+        routeWrap.hidden = false;
+        routeEl.replaceChildren(
+          ...ride.route.map((stop) => {
+            const li = document.createElement('li');
+            li.textContent = stop;
+            if (stop === 'Zero Point') li.classList.add('route-peak');
+            return li;
+          })
+        );
+      } else {
+        routeWrap.hidden = true;
+        routeEl.replaceChildren();
+      }
+
+      if (ride.videos.length > 0) {
+        videosWrap.hidden = false;
+        videosEl.replaceChildren(
+          ...ride.videos.map((video) => {
+            const card = document.createElement('div');
+            card.className = 'video-embed-card';
+
+            const frameWrap = document.createElement('div');
+            frameWrap.className = 'video-frame-wrap';
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`;
+            iframe.title = video.title;
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.allowFullscreen = true;
+            frameWrap.append(iframe);
+
+            const meta = document.createElement('div');
+            meta.className = 'video-embed-meta';
+            const label = document.createElement('span');
+            label.textContent = video.title;
+            const ytLink = document.createElement('a');
+            ytLink.href = video.url;
+            ytLink.target = '_blank';
+            ytLink.rel = 'noopener noreferrer';
+            ytLink.textContent = 'YOUTUBE ↗';
+            meta.append(label, ytLink);
+
+            card.append(frameWrap, meta);
+            return card;
+          })
+        );
+      } else {
+        videosWrap.hidden = true;
+        videosEl.replaceChildren();
+      }
+
+      galleryEl.replaceChildren(
+        ...ride.gallerySlots.map((slot) => {
+          const box = document.createElement('div');
+          box.className = 'photo-slot';
+          const idx = document.createElement('span');
+          idx.className = 'slot-index';
+          idx.textContent = slot.code;
+          const strong = document.createElement('strong');
+          strong.textContent = slot.title;
+          const note = document.createElement('span');
+          note.className = 'slot-note';
+          note.textContent = slot.note;
+          box.append(idx, strong, note);
+          return box;
+        })
+      );
+
+      linksEl.replaceChildren(
+        ...ride.videos.map((video, i) => {
+          const a = document.createElement('a');
+          a.className = i === 0 ? 'btn btn-primary' : 'btn btn-ghost';
+          a.href = video.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = ride.videos.length > 1 ? `WATCH PART 0${i + 1} ↗` : 'WATCH ON YOUTUBE ↗';
+          return a;
+        })
+      );
+
+      rideDialog.showModal();
+    });
+  });
+}
+
 // Photo lightbox modal
 const lightboxDialog = document.getElementById('lightbox-dialog');
 if (lightboxDialog) {
