@@ -212,28 +212,19 @@ document.querySelectorAll('dialog.editorial-dialog').forEach((dialog) => {
 
 // Project architecture modal
 const PROJECT_DETAILS = {
-  'smart-task': {
-    type: '01 / 05 — FULL-STACK MOBILE APP',
-    title: 'Smart Task Manager',
-    desc: 'Full-stack task management mobile application with authentication, task CRUD, status tracking, search/filter and validation.',
+  motoassist: {
+    type: '01 / FEATURED — MOTORCYCLE ROADSIDE ASSISTANCE PLATFORM',
+    title: 'MotoAssist',
+    desc: 'MotoAssist is a motorcycle roadside assistance and emergency support platform designed to help riders access roadside services, mechanical assistance and emergency support across highway corridors and mountain routes.',
     features: [
-      'Authenticated user flow secured with JSON Web Tokens (JWT)',
-      'Create, read, update, and delete (CRUD) task management',
-      'Task status tracking across workflow states',
-      'Instant search, filtering, and input validation',
+      'One-tap Emergency SOS workflow with direct 112, 108, and 100 official emergency dial access',
+      'GPS and manual location-based discovery for nearby mechanics, workshops, fuel, puncture, and towing',
+      'Interactive Leaflet map integration and real-time Socket.IO dispatch status tracking',
+      'Rider safety features including Medical ID, Safety Circle, Pre-Ride Check, Road Hazards, and offline PWA shell',
     ],
-    stack: ['React Native', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
-  },
-  appointment: {
-    type: '02 / 05 — WEB APPLICATION',
-    title: 'Online Appointment Management System',
-    desc: 'A web application designed to simplify appointment scheduling and management.',
-    features: [
-      'Clean web interface built for straightforward appointment booking',
-      'Structured scheduling and appointment management workflow',
-      'Connected backend logic and database persistence',
-    ],
-    stack: ['HTML', 'CSS', 'JavaScript', 'Backend / Database'],
+    stack: ['React 19', 'TypeScript', 'Vite PWA', 'Tailwind CSS', 'Leaflet', 'Node.js', 'Express', 'Socket.IO', 'MongoDB'],
+    liveUrl: 'https://pulastasen.github.io/BIKER/',
+    repoUrl: 'https://github.com/PulastaSen/BIKER',
   },
 };
 
@@ -244,6 +235,8 @@ if (projectDialog) {
   const descEl = document.getElementById('project-dialog-desc');
   const featuresEl = document.getElementById('project-dialog-features');
   const stackEl = document.getElementById('project-dialog-stack');
+  const liveEl = document.getElementById('project-dialog-live');
+  const repoEl = document.getElementById('project-dialog-repo');
 
   document.querySelectorAll('[data-project-modal]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -252,6 +245,8 @@ if (projectDialog) {
       typeEl.textContent = data.type;
       titleEl.textContent = data.title;
       descEl.textContent = data.desc;
+      if (liveEl && data.liveUrl) liveEl.href = data.liveUrl;
+      if (repoEl && data.repoUrl) repoEl.href = data.repoUrl;
 
       featuresEl.replaceChildren(
         ...data.features.map((text) => {

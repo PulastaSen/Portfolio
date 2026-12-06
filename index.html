@@ -227,62 +227,89 @@
         </div>
 
         <div class="project-list">
-          <article class="project-card reveal">
-            <div class="project-visual project-one">
-              <span class="project-num">01</span>
-              <div class="project-preview" aria-hidden="true">
-                <div class="preview-bar"><i></i><i></i><i></i><span>JWT • REST • MONGO</span></div>
-                <div class="preview-body">
-                  <div class="preview-pill active">AUTH VERIFIED</div>
-                  <div class="preview-line"><span>TASK CRUD</span><b>STATUS: ACTIVE</b></div>
-                  <div class="preview-line"><span>SEARCH / FILTER</span><b>INDEXED</b></div>
-                  <div class="preview-line"><span>VALIDATION</span><b>SCHEMA</b></div>
-                </div>
+          <article class="project-card project-featured reveal">
+            <div class="project-visual project-moto">
+              <div class="project-visual-head">
+                <span class="project-badge"><i></i> FEATURED ONGOING BUILD</span>
+                <span class="project-num">01 / FLAGSHIP</span>
               </div>
-              <strong>SMART<br>TASK<br>MANAGER</strong>
+              <button
+                class="photo-trigger project-shot"
+                type="button"
+                data-lightbox="assets/images/motoassist-preview.webp"
+                data-lightbox-fallback="assets/images/motoassist-preview.jpg"
+                data-lightbox-alt="MotoAssist live web application showing NH-10 Himalayan Corridor sector status, confirmed rescue dispatch, and emergency SOS controls"
+                data-lightbox-caption="MOTOASSIST — MOTORCYCLE ROADSIDE ASSISTANCE &amp; RIDER SAFETY"
+              >
+                <div class="shot-chrome" aria-hidden="true"><i></i><i></i><i></i><span>LIVE PWA • MOTOASSIST</span></div>
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="assets/images/motoassist-preview-640.webp 640w, assets/images/motoassist-preview.webp 1200w"
+                    sizes="(max-width: 960px) 92vw, 560px"
+                  >
+                  <img
+                    src="assets/images/motoassist-preview.jpg"
+                    alt="MotoAssist application interface showing roadside dispatch status, NH-10 corridor GPS tracking, and emergency SOS tools"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="zoom-badge" aria-hidden="true">INSPECT UI ↗</span>
+              </button>
+              <strong class="project-wordmark">MOTO<em>ASSIST</em></strong>
             </div>
+
             <div class="project-info">
-              <div class="project-top"><span>FULL-STACK MOBILE APP</span><span>01 / 05</span></div>
-              <h3>Smart Task Manager</h3>
-              <p>Full-stack task management mobile application with authentication, task CRUD, status tracking, search/filter and validation.</p>
-              <ul class="tags"><li>React Native</li><li>TypeScript</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>JWT</li></ul>
-              <div class="project-links">
-                <button class="link-btn" type="button" data-project-modal="smart-task">Architecture &amp; Details <span aria-hidden="true">↗</span></button>
-                <a href="https://github.com/PulastaSen" target="_blank" rel="noopener noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
+              <div class="project-top"><span>ROADSIDE ASSISTANCE &amp; EMERGENCY SUPPORT</span><span>01 / FEATURED</span></div>
+              <h3>MotoAssist</h3>
+              <p>MotoAssist is a motorcycle roadside assistance and emergency support platform designed to help riders access roadside services, mechanical assistance and emergency support — built for highway corridors and mountain routes.</p>
+
+              <ul class="project-features">
+                <li>One-tap Emergency SOS &amp; direct 112 / 108 / 100 emergency dial access</li>
+                <li>GPS &amp; manual location-based discovery for nearby mechanics and workshops</li>
+                <li>Interactive Leaflet map tracking &amp; real-time Socket.IO dispatch status</li>
+                <li>Rider safety suite: Medical ID, Safety Circle, Pre-Ride Check &amp; offline PWA</li>
+              </ul>
+
+              <ul class="tags">
+                <li>React 19</li>
+                <li>TypeScript</li>
+                <li>Vite PWA</li>
+                <li>Tailwind CSS</li>
+                <li>Leaflet</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>Socket.IO</li>
+                <li>MongoDB</li>
+              </ul>
+
+              <div class="project-actions-row">
+                <a class="btn btn-primary" href="https://pulastasen.github.io/BIKER/" target="_blank" rel="noopener noreferrer">LIVE DEMO <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-ghost" href="https://github.com/PulastaSen/BIKER" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
+                <button class="link-btn" type="button" data-project-modal="motoassist">Architecture &amp; Details <span aria-hidden="true">↗</span></button>
               </div>
             </div>
           </article>
 
-          <article class="project-card reverse reveal">
-            <div class="project-visual project-two">
-              <span class="project-num">02</span>
-              <div class="project-preview" aria-hidden="true">
-                <div class="preview-bar"><i></i><i></i><i></i><span>SLOT ENGINE</span></div>
-                <div class="preview-body">
-                  <div class="preview-pill active">BOOKING CONFIRMED</div>
-                  <div class="preview-line"><span>CALENDAR SLOTS</span><b>REAL-TIME</b></div>
-                  <div class="preview-line"><span>CLIENT QUEUE</span><b>MANAGED</b></div>
-                  <div class="preview-line"><span>DB PERSISTENCE</span><b>ACTIVE</b></div>
-                </div>
-              </div>
-              <strong>ONLINE<br>APPOINTMENT<br>MANAGEMENT</strong>
-            </div>
-            <div class="project-info">
-              <div class="project-top"><span>WEB APPLICATION</span><span>02 / 05</span></div>
-              <h3>Online Appointment Management System</h3>
-              <p>A web application designed to simplify appointment scheduling and management.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Backend / Database</li></ul>
-              <div class="project-links">
-                <button class="link-btn" type="button" data-project-modal="appointment">Architecture &amp; Details <span aria-hidden="true">↗</span></button>
-                <a href="https://github.com/PulastaSen" target="_blank" rel="noopener noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <div class="coming-grid">
-            <article class="mini-project reveal"><span>03</span><h3>AI RESUME<br>ANALYZER</h3><p>COMING SOON</p></article>
-            <article class="mini-project reveal"><span>04</span><h3>AI CUSTOMER<br>SUPPORT ASSISTANT</h3><p>COMING SOON</p></article>
-            <article class="mini-project reveal"><span>05</span><h3>AI DATA ANALYTICS<br>DASHBOARD</h3><p>COMING SOON</p></article>
+          <div class="coming-grid" aria-label="Upcoming project slots">
+            <article class="mini-project coming-soon reveal">
+              <div class="coming-top"><span>02</span><span class="coming-pill"><i></i> COMING SOON</span></div>
+              <div class="coming-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="coming-foot"><h3>NEXT PROJECT</h3><p>IN DEVELOPMENT</p></div>
+            </article>
+            <article class="mini-project coming-soon reveal">
+              <div class="coming-top"><span>03</span><span class="coming-pill"><i></i> COMING SOON</span></div>
+              <div class="coming-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="coming-foot"><h3>UPCOMING BUILD</h3><p>IN THE GARAGE</p></div>
+            </article>
+            <article class="mini-project coming-soon reveal">
+              <div class="coming-top"><span>04</span><span class="coming-pill"><i></i> COMING SOON</span></div>
+              <div class="coming-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="coming-foot"><h3>FUTURE RELEASE</h3><p>STAY TUNED</p></div>
+            </article>
           </div>
         </div>
       </div>
@@ -579,8 +606,9 @@
         <ul class="tags" id="project-dialog-stack"></ul>
       </div>
       <div class="dialog-footer">
-        <a class="btn btn-primary" href="https://github.com/PulastaSen" target="_blank" rel="noopener noreferrer">VISIT GITHUB PROFILE <span aria-hidden="true">↗</span></a>
-        <form method="dialog"><button class="btn btn-ghost" type="submit">DONE</button></form>
+        <a class="btn btn-primary" id="project-dialog-live" href="https://pulastasen.github.io/BIKER/" target="_blank" rel="noopener noreferrer">LIVE DEMO <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" id="project-dialog-repo" href="https://github.com/PulastaSen/BIKER" target="_blank" rel="noopener noreferrer">GITHUB REPO <span aria-hidden="true">↗</span></a>
+        <form method="dialog"><button class="btn btn-subtle" type="submit">DONE</button></form>
       </div>
     </div>
   </dialog>
@@ -632,8 +660,7 @@
         <div class="dialog-block">
           <h3>SELECTED PROJECTS</h3>
           <ul class="dialog-list">
-            <li><strong>Smart Task Manager</strong> — Full-stack React Native + TypeScript + Node.js/Express + MongoDB + JWT mobile app.</li>
-            <li><strong>Online Appointment Management System</strong> — Web application for appointment scheduling and management.</li>
+            <li><strong>MotoAssist</strong> — Motorcycle roadside assistance &amp; emergency support platform (React 19, TypeScript, Vite PWA, Leaflet, Node.js, Express, Socket.IO, MongoDB).</li>
           </ul>
         </div>
       </div>
