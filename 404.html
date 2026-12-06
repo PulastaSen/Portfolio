@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>404 — Page Not Found | Pulasta Sen</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --text: #f5f5f2;
+      --muted: #b3b3ad;
+      --accent: #fff174;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      padding: 2rem;
+    }
+    main {
+      max-width: 36rem;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #0f0f0f;
+      padding: clamp(2rem, 5vw, 3.5rem);
+    }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(3.5rem, 12vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      margin: 1rem 0;
+    }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 2rem; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.25rem;
+      background: var(--accent);
+      color: #080808;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">ROUTE NOT FOUND / 404</span>
+    <h1>OFF THE MAP.</h1>
+    <p>Looks like this route doesn't exist. Head back to the main portfolio to explore projects, AI experiments, and ride logs.</p>
+    <a href="./" id="back-home">RETURN TO PORTFOLIO <span>↗</span></a>
+  </main>
+  <script>
+    if (location.hostname.endsWith('github.io')) {
+      document.getElementById('back-home').href = '/Portfolio/';
+    }
+  </script>
+</body>
+</html>
