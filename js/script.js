@@ -319,16 +319,80 @@ const RIDE_DETAILS = {
   dabling: {
     eyebrow: '03 / RIDE LOG',
     title: 'Dabling Ride',
-    subtitle: 'Ride film and dedicated photography gallery reserved for original ride photographs.',
+    subtitle: 'Original ride photographs and ride film from the Dabling Ride.',
     stats: [],
     route: [],
     videos: [
       { id: 'rFcxc6HbjdY', title: 'Dabling Ride Film', url: 'https://youtu.be/rFcxc6HbjdY' },
     ],
-    gallerySlots: [
-      { code: 'DB / 01', title: 'Dabling Ride', note: 'Original photograph placeholder' },
-      { code: 'DB / 02', title: 'Trail Frame', note: 'Original photograph placeholder' },
-      { code: 'DB / 03', title: 'Ride Gallery Slot', note: 'Original photograph placeholder' },
+    photos: [
+      {
+        webp: 'assets/images/rides/dabling/dabling-01.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-01-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-01.jpg',
+        width: 1400,
+        height: 788,
+        alt: 'Five riders lined up with motorcycles along a misty mountain road during the Dabling Ride',
+        caption: 'DABLING RIDE — 01 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-02.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-02-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-02.jpg',
+        width: 865,
+        height: 1536,
+        posTop: true,
+        alt: 'Pulasta Sen leaning by a red and black scooter on a misty hill bend during the Dabling Ride',
+        caption: 'DABLING RIDE — 02 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-03.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-03-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-03.jpg',
+        width: 1000,
+        height: 1494,
+        posTop: true,
+        alt: 'Pulasta Sen standing beside an orange and black KTM Adventure on a mountain curve during the Dabling Ride',
+        caption: 'DABLING RIDE — 03 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-04.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-04-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-04.jpg',
+        width: 1400,
+        height: 787,
+        alt: 'Motorcycles parked in formation along the mountain road under a yellow chevron sign',
+        caption: 'DABLING RIDE — 04 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-05.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-05-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-05.jpg',
+        width: 1400,
+        height: 787,
+        posTop: true,
+        alt: 'Pulasta Sen smiling in a group selfie with fellow riders at a hilltop stop',
+        caption: 'DABLING RIDE — 05 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-06.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-06-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-06.jpg',
+        width: 1400,
+        height: 787,
+        alt: 'Four motorcycles parked on grassy hilltop grounds with riders under bright blue skies and clouds',
+        caption: 'DABLING RIDE — 06 / 07',
+      },
+      {
+        webp: 'assets/images/rides/dabling/dabling-07.webp',
+        smWebp: 'assets/images/rides/dabling/dabling-07-sm.webp',
+        jpg: 'assets/images/rides/dabling/dabling-07.jpg',
+        width: 1200,
+        height: 923,
+        posTop: true,
+        alt: 'Pulasta Sen alongside a riding partner in full armoured jacket and helmet by the bikes',
+        caption: 'DABLING RIDE — 07 / 07',
+      },
     ],
   },
   'dgr-triumph': {
@@ -445,22 +509,64 @@ if (rideDialog) {
         videosEl.replaceChildren();
       }
 
-      galleryEl.replaceChildren(
-        ...ride.gallerySlots.map((slot) => {
-          const box = document.createElement('div');
-          box.className = 'photo-slot';
-          const idx = document.createElement('span');
-          idx.className = 'slot-index';
-          idx.textContent = slot.code;
-          const strong = document.createElement('strong');
-          strong.textContent = slot.title;
-          const note = document.createElement('span');
-          note.className = 'slot-note';
-          note.textContent = slot.note;
-          box.append(idx, strong, note);
-          return box;
-        })
-      );
+      if (ride.photos && ride.photos.length > 0) {
+        galleryEl.replaceChildren(
+          ...ride.photos.map((photo, index) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'photo-trigger ride-modal-photo';
+            btn.addEventListener('click', () => {
+              openLightbox({
+                webp: photo.webp,
+                fallback: photo.jpg,
+                alt: photo.alt,
+                caption: photo.caption,
+              });
+            });
+
+            const picture = document.createElement('picture');
+            const source = document.createElement('source');
+            source.type = 'image/webp';
+            source.srcset = `${photo.smWebp} 600w, ${photo.webp} ${photo.width}w`;
+            source.sizes = '(max-width: 640px) 90vw, 240px';
+
+            const img = document.createElement('img');
+            img.src = photo.jpg;
+            img.alt = photo.alt;
+            img.width = photo.width;
+            img.height = photo.height;
+            if (photo.posTop) img.classList.add('pos-top');
+            img.loading = 'lazy';
+            img.decoding = 'async';
+
+            const badge = document.createElement('span');
+            badge.className = 'zoom-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            badge.textContent = `0${index + 1} ↗`;
+
+            picture.append(source, img);
+            btn.append(picture, badge);
+            return btn;
+          })
+        );
+      } else {
+        galleryEl.replaceChildren(
+          ...ride.gallerySlots.map((slot) => {
+            const box = document.createElement('div');
+            box.className = 'photo-slot';
+            const idx = document.createElement('span');
+            idx.className = 'slot-index';
+            idx.textContent = slot.code;
+            const strong = document.createElement('strong');
+            strong.textContent = slot.title;
+            const note = document.createElement('span');
+            note.className = 'slot-note';
+            note.textContent = slot.note;
+            box.append(idx, strong, note);
+            return box;
+          })
+        );
+      }
 
       linksEl.replaceChildren(
         ...ride.videos.map((video, i) => {
@@ -481,18 +587,28 @@ if (rideDialog) {
 
 // Photo lightbox modal
 const lightboxDialog = document.getElementById('lightbox-dialog');
-if (lightboxDialog) {
-  const lightboxWebp = document.getElementById('lightbox-webp');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxWebp = document.getElementById('lightbox-webp');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
 
+function openLightbox({ webp, fallback, alt, caption }) {
+  if (!lightboxDialog || !lightboxImg) return;
+  if (lightboxWebp) lightboxWebp.srcset = webp || '';
+  lightboxImg.src = fallback || '';
+  lightboxImg.alt = alt || '';
+  if (lightboxCaption) lightboxCaption.textContent = caption || 'PHOTOGRAPH';
+  lightboxDialog.showModal();
+}
+
+if (lightboxDialog) {
   document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      lightboxWebp.srcset = trigger.dataset.lightbox || '';
-      lightboxImg.src = trigger.dataset.lightboxFallback || '';
-      lightboxImg.alt = trigger.dataset.lightboxAlt || '';
-      lightboxCaption.textContent = trigger.dataset.lightboxCaption || 'PHOTOGRAPH';
-      lightboxDialog.showModal();
+      openLightbox({
+        webp: trigger.dataset.lightbox,
+        fallback: trigger.dataset.lightboxFallback,
+        alt: trigger.dataset.lightboxAlt,
+        caption: trigger.dataset.lightboxCaption,
+      });
     });
   });
 }

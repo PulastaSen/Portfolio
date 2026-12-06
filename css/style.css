@@ -2149,6 +2149,36 @@ main section[id] {
   gap: 0.75rem;
 }
 
+.ride-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.ride-thumb {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+}
+
+.ride-thumb-lead {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+
+.ride-thumb img.pos-top,
+.ride-modal-photo img.pos-top {
+  object-position: 50% 22%;
+}
+
+.ride-modal-photo {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+}
+
+.ride-modal-photo:hover {
+  border-color: var(--accent);
+}
+
 .ride-dialog-links {
   display: flex;
   flex-wrap: wrap;
